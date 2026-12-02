@@ -99,8 +99,16 @@ section{padding-block:clamp(64px,9vw,112px)}
 /* collections */
 .collections{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .col{display:flex;flex-direction:column;gap:14px}
-.col .ph{border-radius:var(--r);overflow:hidden;aspect-ratio:3/4;background:var(--peach-soft)}
-.col .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease-out)}
+.col .ph{border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;background:var(--peach-soft);padding:9%;display:grid;place-items:center}
+.col .ph img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(23,40,45,.18));transition:transform .5s var(--ease-out)}
+.t1{background:#f5ddd3}.t2{background:#dde8ea}.t3{background:#efe6d6}.t4{background:#e8efe3}
+
+/* works gallery — cutouts on soft tiles */
+.works{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.work{display:grid;place-items:center;aspect-ratio:1/1;border-radius:var(--r);padding:10%;overflow:hidden;transition:transform .2s var(--ease-out),box-shadow .2s ease}
+.work img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(23,40,45,.2));transition:transform .5s var(--ease-out)}
+.work:active{transform:scale(.98)}
+@media(hover:hover) and (pointer:fine){.work:hover{transform:translateY(-2px);box-shadow:0 18px 36px -24px rgba(23,40,45,.5)}.work:hover img{transform:scale(1.03)}}
 .col h3{font-size:1.15rem}
 .col p{color:var(--muted);font-size:.95rem;line-height:1.6}
 @media(hover:hover) and (pointer:fine){.col:hover .ph img{transform:scale(1.03)}}
@@ -191,6 +199,17 @@ footer .logo{font-size:1.6rem}
   .hero .actions .btn{flex:1 1 100%}
   .facts{gap:18px;justify-content:space-between}
   .facts b{font-size:1.4rem}
+  /* compact phone hero: small round portrait beside the brand name */
+  .hero{padding-block:18px 32px}
+  .hero .wrap{gap:18px;text-align:start}
+  .hero-media{order:-1;width:116px;max-width:none;margin:0}
+  .hero-media .frame{aspect-ratio:1/1;border-radius:50%;box-shadow:0 0 0 4px var(--surface),0 0 0 6px var(--peach)}
+  .hero-media .frame img{object-position:50% 25%}
+  .hero h1{font-size:1.55rem;margin-top:8px}
+  .hero h1 .script{font-size:2.9rem;white-space:nowrap}
+  .hero .lede{font-size:1rem;margin-top:10px}
+  .facts{margin:18px 0 20px}
+  .works{grid-template-columns:repeat(2,1fr);gap:12px}
   .videos{grid-template-columns:repeat(2,1fr);gap:12px}
   .vid h3{font-size:.86rem;padding:10px 12px 12px;line-height:1.5}
   .vid .play span{width:46px;height:46px}
@@ -250,7 +269,6 @@ footer .logo{font-size:1.6rem}
       </div>
       <div class="hero-media">
         <div class="frame"><img src="img/dodo.jpg" alt="هايدي، صاحبة Haidy Handmade" width="720" height="720" fetchpriority="high"></div>
-        <div class="chip"><img src="img/x3Qd_QmKXvM.jpg" alt="" width="44" height="44"><div><b>جاكيت أطفال بورود مجسمة</b><span>من أحدث الشغل</span></div></div>
       </div>
     </div>
   </section>
@@ -264,10 +282,10 @@ footer .logo{font-size:1.6rem}
         </div>
       </div>
       <div class="collections">
-        <div class="col"><div class="ph"><img loading="lazy" src="img/r7mp7mInQ4k.jpg" alt="كارديجان تريكو بناتي" width="480" height="360"></div><h3>جواكت وكارديجان</h3><p>حريمي وأطفال، بكابيشون وبورود مجسمة.</p></div>
-        <div class="col"><div class="ph"><img loading="lazy" src="img/6B65drgopIg.jpg" alt="كوفية تريكو بغرزة أوراق الشجر" width="1280" height="720" style="object-position:82% 50%"></div><h3>كوفيات وسكارفات</h3><p>ضفيرة ثلاثية، فراولة مجسمة، أوراق الشجر.</p></div>
-        <div class="col"><div class="ph"><img loading="lazy" src="img/1iRiozA0sD4.jpg" alt="هيدباند تريكو بالضفيرة" width="1280" height="720"></div><h3>طواقي وهيدباند</h3><p>بريوش وضفيرة، دافية وخفيفة.</p></div>
-        <div class="col"><div class="ph"><img loading="lazy" src="img/MK6JLcG9NbU.jpg" alt="شنطة كروشيه دوار الشمس" width="480" height="360"></div><h3>شنط ومفارش كروشيه</h3><p>مربعات جراني، دوار الشمس، كوسترز.</p></div>
+        <div class="col"><div class="ph t1"><img loading="lazy" src="img/works/pink-cardigan.webp" alt="كارديجان تريكو بناتي بورود" width="640" height="720"></div><h3>جواكت وكارديجان</h3><p>حريمي وأطفال، بكابيشون وبورود مجسمة.</p></div>
+        <div class="col"><div class="ph t2"><img loading="lazy" src="img/works/leaf-scarf.webp" alt="كوفية تريكو بغرزة أوراق الشجر" width="531" height="720"></div><h3>كوفيات وسكارفات</h3><p>ضفيرة ثلاثية، فراولة مجسمة، أوراق الشجر.</p></div>
+        <div class="col"><div class="ph t3"><img loading="lazy" src="img/works/red-hat.webp" alt="طاقية تريكو حمرا وبيضا ببومبوم" width="559" height="720"></div><h3>طواقي وهيدباند</h3><p>بريوش وضفيرة، دافية وخفيفة.</p></div>
+        <div class="col"><div class="ph t4"><img loading="lazy" src="img/works/round-mat.webp" alt="مفرش كروشيه دائري" width="632" height="720"></div><h3>شنط ومفارش كروشيه</h3><p>مربعات جراني، دوار الشمس، كوسترز.</p></div>
       </div>
     </div>
   </section>
@@ -276,6 +294,27 @@ footer .logo{font-size:1.6rem}
     <div class="wrap">
       <p class="big"><span class="word">كل</span> <span class="word">قطعة</span> <span class="word">مصنوعة</span> <span class="word"><em>بحب</em></span></p>
       <span class="script">Every piece made with love</span>
+    </div>
+  </section>
+
+  <section id="works" aria-labelledby="h-works">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2 id="h-works">من شغل هايدي</h2>
+          <p class="lede">عجبتك قطعة؟ دوسي عليها وابعتيها على واتساب، ونعملهالك بمقاسك.</p>
+        </div>
+      </div>
+      <div class="works">
+        <a class="work t2" href="https://wa.me/201559503688?text=%D8%B9%D8%A7%D9%8A%D8%B2%D8%A9%20%D8%AC%D8%A7%D9%83%D9%8A%D8%AA%20%D8%A3%D8%B7%D9%81%D8%A7%D9%84%20%D8%A8%D9%83%D8%A7%D8%A8%D9%8A%D8%B4%D9%88%D9%86" target="_blank" rel="noopener" aria-label="اطلبي جاكيت أطفال بكابيشون"><img loading="lazy" src="img/works/kids-jacket.webp" alt="جاكيت أطفال تريكو بكابيشون وورود" width="720" height="594"></a>
+        <a class="work t1" href="https://wa.me/201559503688?text=%D8%B9%D8%A7%D9%8A%D8%B2%D8%A9%20%D8%A8%D9%84%D9%88%D8%B2%D8%A9%20%D8%AC%D8%B1%D8%A7%D9%86%D9%8A%20%D9%83%D8%B1%D9%88%D8%B4%D9%8A%D9%87" target="_blank" rel="noopener" aria-label="اطلبي بلوزة جراني كروشيه"><img loading="lazy" src="img/works/granny-top.webp" alt="بلوزة كروشيه بمربعات جراني" width="528" height="720"></a>
+        <a class="work t3" href="https://wa.me/201559503688?text=%D8%B9%D8%A7%D9%8A%D8%B2%D8%A9%20%D9%87%D9%8A%D8%AF%D8%A8%D8%A7%D9%86%D8%AF%20%D8%A8%D8%A7%D9%84%D8%B6%D9%81%D9%8A%D8%B1%D8%A9" target="_blank" rel="noopener" aria-label="اطلبي هيدباند بالضفيرة"><img loading="lazy" src="img/works/headband.webp" alt="هيدباند تريكو بالضفيرة الثلاثية" width="720" height="563"></a>
+        <a class="work t4" href="https://wa.me/201559503688?text=%D8%B9%D8%A7%D9%8A%D8%B2%D8%A9%20%D9%81%D8%B3%D8%AA%D8%A7%D9%86%20%D8%A3%D8%B7%D9%81%D8%A7%D9%84" target="_blank" rel="noopener" aria-label="اطلبي فستان أطفال"><img loading="lazy" src="img/works/red-dress.webp" alt="فستان أطفال أحمر ببومبوم" width="444" height="720"></a>
+        <a class="work t3" href="https://wa.me/201559503688?text=%D8%B9%D8%A7%D9%8A%D8%B2%D8%A9%20%D8%B4%D8%B1%D8%A7%D8%A8%20%D8%A8%D9%88%D9%85%D8%A8%D9%88%D9%85" target="_blank" rel="noopener" aria-label="اطلبي شراب ببومبوم"><img loading="lazy" src="img/works/pompom-socks.webp" alt="شراب تريكو ببومبوم" width="720" height="521"></a>
+        <a class="work t4" href="https://wa.me/201559503688?text=%D8%B9%D8%A7%D9%8A%D8%B2%D8%A9%20%D8%A8%D8%A7%D9%86%D8%AF%D8%A7%D9%86%D8%A9%20%D8%A8%D8%A3%D9%84%D9%88%D8%A7%D9%86%20%D8%A7%D9%84%D8%B9%D9%84%D9%85" target="_blank" rel="noopener" aria-label="اطلبي باندانة بألوان العلم"><img loading="lazy" src="img/works/egypt-bandana.webp" alt="باندانة كروشيه بألوان علم مصر" width="592" height="720"></a>
+        <a class="work t2" href="https://wa.me/201559503688?text=%D8%B9%D8%A7%D9%8A%D8%B2%D8%A9%20%D8%A8%D9%84%D9%88%D8%B2%D8%A9%20%D9%83%D8%B1%D9%88%D8%B4%D9%8A%D9%87%20%D8%B5%D9%8A%D9%81%D9%8A" target="_blank" rel="noopener" aria-label="اطلبي بلوزة كروشيه صيفي"><img loading="lazy" src="img/works/crochet-top.webp" alt="بلوزة كروشيه صيفي" width="720" height="661"></a>
+        <a class="work t1" href="https://wa.me/201559503688?text=%D8%B9%D8%A7%D9%8A%D8%B2%D8%A9%20%D9%83%D8%A7%D8%B1%D8%AF%D9%8A%D8%AC%D8%A7%D9%86%20%D8%A8%D8%A7%D9%84%D9%88%D8%B1%D8%AF" target="_blank" rel="noopener" aria-label="اطلبي كارديجان بالورد"><img loading="lazy" src="img/works/flower-cardigan.webp" alt="كارديجان تريكو برتقالي بالورد" width="720" height="693"></a>
+      </div>
     </div>
   </section>
 
