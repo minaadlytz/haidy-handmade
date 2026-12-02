@@ -1,323 +1,404 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-type="product">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Haidy Handmade | هايدي هاند ميد</title>
-<meta name="description" content="Haidy Handmade — تريكو وكروشيه يدوي: جواكت، كوفيات، شنط ومفارش. تواصلي عبر واتساب 01559503688">
-<meta property="og:title" content="Haidy Handmade | Handmade Knit &amp; Crochet">
-<meta property="og:description" content="شغل يدوي بحب — تريكو وكروشيه. اطلبي قطعتك أو اتعلمي معانا.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Haidy Handmade | تريكو وكروشيه يدوي</title>
+<meta name="description" content="Haidy Handmade — جواكت وكارديجان، كوفيات، طواقي وشنط تريكو وكروشيه متشغلة باليد. اطلبي قطعتك بالمقاس واللون على واتساب 01559503688.">
+<meta name="page-type" content="product">
+<meta name="site-kind" content="other">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Haidy Handmade | تريكو وكروشيه يدوي">
+<meta property="og:description" content="كل قطعة مصنوعة بحب — اطلبي قطعتك بالمقاس واللون على واتساب.">
 <meta property="og:image" content="img/dodo.jpg">
 <meta name="theme-color" content="#1f4e5a">
 <link rel="icon" href="img/dodo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;700&family=Great+Vibes&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f7f2ea; --paper:#fffcf7; --ink:#1d2f35; --muted:#5f6d70;
-  --wine:#1f4e5a; --wine-2:#e39a87; --rose:#f6ddd3; --sage:#dbe6ea; --line:#e8ddd0; --gold:#b98b3e;
-  --wa:#1f9d55; --yt:#d4322c; --fb:#1f63d6;
-  --r:22px;
+  --bg:#f6f1e9; --surface:#fffcf7; --ink:#17282d; --muted:#56666a; --line:#e6dccf;
+  --teal:#1f4e5a; --teal-2:#2b6371; --peach:#e39a87; --peach-soft:#f5ddd3; --gold:#a47a32;
+  --wa:#1f9d55; --yt:#e1251b; --fb:#1877f2;
+  --r:18px; --wrap:1180px; --gut:clamp(16px,4vw,40px);
   --ease-out:cubic-bezier(0.23,1,0.32,1);
+  --bar:68px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:"Tajawal",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;overflow-x:hidden}
-a,button{touch-action:manipulation}
-img{display:block;max-width:100%}
+html{scroll-behavior:smooth;scroll-padding-top:var(--bar)}
+body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.75;font-size:17px;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-decoration:none}
-.wrap{width:min(1080px,100% - 32px);margin-inline:auto}
-h1,h2,h3{font-family:"El Messiri",serif;line-height:1.25}
-.en{font-family:"Tajawal",sans-serif;direction:ltr;unicode-bidi:isolate;color:var(--muted);font-size:.92em}
+a,button{touch-action:manipulation}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--peach);outline-offset:3px;border-radius:8px}
+.wrap{width:100%;max-width:calc(var(--wrap) + 2*var(--gut));margin-inline:auto;padding-inline:var(--gut)}
+.skip{position:absolute;inset-inline-start:12px;top:-60px;background:var(--teal);color:#fff;padding:10px 16px;border-radius:10px;z-index:100}
+.skip:focus{top:12px}
+.script{font-family:"Great Vibes",cursive;font-weight:400;direction:ltr;unicode-bidi:isolate;letter-spacing:0}
+.en{direction:ltr;unicode-bidi:isolate}
+.eyebrow{font-size:.82rem;font-weight:600;letter-spacing:.16em;color:var(--gold);direction:ltr;unicode-bidi:isolate;text-transform:uppercase}
+h1,h2,h3{line-height:1.25;font-weight:700;letter-spacing:-.005em}
+h2{font-size:clamp(1.8rem,3.4vw,2.6rem);color:var(--teal)}
+.lede{color:var(--muted);font-size:1.08rem;max-width:52ch}
 
-/* stitch divider */
-.stitch{height:14px;background:radial-gradient(circle at 7px 7px,var(--wine-2) 2.2px,transparent 2.6px) 0 0/22px 14px;opacity:.35;margin:0 auto;width:min(1080px,100% - 32px)}
+/* buttons — one pair */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font-weight:600;font-size:1rem;transition:transform .16s var(--ease-out),background-color .2s ease,box-shadow .2s ease,color .2s ease;white-space:nowrap}
+.btn svg{width:22px;height:22px;flex:none}
+.btn-primary{background:var(--wa);color:#fff}
+.btn-secondary{background:transparent;color:var(--teal);box-shadow:inset 0 0 0 1.5px var(--teal)}
+.btn:active{transform:scale(.97)}
+@media(hover:hover) and (pointer:fine){
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary:hover{box-shadow:0 12px 26px -14px rgba(31,157,85,.9)}
+  .btn-secondary:hover{background:var(--teal);color:#fff}
+}
 
-/* top bar */
-.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:12px}
-.brand{display:flex;align-items:center;gap:10px;font-family:"Great Vibes",cursive;font-size:1.7rem;color:var(--wine)}
-.script{font-family:"Great Vibes",cursive;font-weight:400;direction:ltr;unicode-bidi:isolate}
-.tag{display:block;font-family:"Tajawal";font-weight:700;letter-spacing:.14em;font-size:.3em;color:var(--gold);direction:ltr;margin-top:8px}
-.brand img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid var(--rose)}
-.top .cta{background:var(--wa);color:#fff;padding:8px 16px;border-radius:999px;font-weight:700;font-size:.95rem;display:flex;gap:8px;align-items:center}
+/* header */
+.nav{position:sticky;top:0;z-index:40;background:rgba(246,241,233,.86);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid transparent;transition:border-color .2s ease}
+.nav.scrolled{border-bottom-color:var(--line)}
+.nav .wrap{height:var(--bar);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-family:"Great Vibes",cursive;font-size:2rem;color:var(--teal);line-height:1;direction:ltr}
+.nav ul{display:flex;gap:6px;list-style:none}
+.nav ul a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;font-weight:500;color:var(--muted);transition:color .2s ease,background-color .2s ease}
+@media(hover:hover) and (pointer:fine){.nav ul a:hover{color:var(--teal);background:var(--peach-soft)}}
+.nav .btn{min-height:44px;padding:0 18px;font-size:.95rem}
 
 /* hero */
-.hero{padding:56px 0 40px;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
-.kicker{display:inline-block;background:var(--rose);color:var(--wine);font-weight:700;padding:6px 14px;border-radius:999px;font-size:.9rem;margin-bottom:18px}
-.hero h1{font-size:clamp(2.3rem,5.6vw,4rem);color:var(--wine)}
-.hero h1 small{display:block;font-family:"Tajawal";font-weight:500;font-size:.38em;color:var(--muted);letter-spacing:.02em;margin-top:6px;direction:ltr}
-.hero p.lead{font-size:1.2rem;margin:18px 0 28px;max-width:34ch}
-.btns{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:999px;font-weight:700;font-size:1.02rem;transition:transform .16s var(--ease-out),box-shadow .2s ease}
-.btn svg{width:22px;height:22px;flex:none}
-.btn:active{transform:scale(.97)}
-@media(hover:hover) and (pointer:fine){.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px -12px rgba(0,0,0,.35)}}
-.btn.wa{background:var(--wa);color:#fff}
-.btn.call{background:var(--wine);color:#fff}
-.btn.ghost{background:var(--paper);border:1.5px solid var(--line)}
-.portrait{position:relative;justify-self:center;width:min(400px,100%)}
-.portrait::before{content:"";position:absolute;inset:-18px -18px 18px 18px;border-radius:48% 52% 46% 54%/55% 45% 55% 45%;background:var(--rose);z-index:0}
-.portrait img{position:relative;z-index:1;width:100%;height:auto;border-radius:46% 54% 50% 50%/52% 48% 52% 48%;aspect-ratio:1;object-fit:cover;box-shadow:0 30px 60px -30px rgba(122,46,58,.55)}
-.badge{position:absolute;z-index:2;background:#fff;border-radius:18px;padding:10px 16px;box-shadow:0 14px 30px -14px rgba(0,0,0,.3);font-weight:700;font-size:.95rem;display:flex;align-items:center;gap:8px}
-.badge b{color:var(--wine);font-size:1.25rem}
-.b1{bottom:22px;inset-inline-end:-10px}
-.b2{top:22px;inset-inline-start:-14px}
+.hero{min-height:calc(100svh - var(--bar));display:flex;align-items:center;padding-block:40px 56px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(2.1rem,4.4vw,3.4rem);color:var(--ink);margin-top:14px}
+.hero h1 .script{display:block;font-size:1.75em;color:var(--teal);line-height:1.1;margin-bottom:6px}
+.hero .lede{margin-top:18px}
+.facts{display:flex;gap:28px;margin:26px 0 30px;flex-wrap:wrap}
+.facts div{display:flex;flex-direction:column}
+.facts b{font-size:1.7rem;color:var(--teal);line-height:1.2;direction:ltr;unicode-bidi:isolate;text-align:start}
+.facts span{color:var(--muted);font-size:.92rem}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-media{position:relative}
+.hero-media .frame{border-radius:28px;overflow:hidden;aspect-ratio:4/5;background:var(--peach-soft)}
+.hero-media .frame img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.hero-media .chip{position:absolute;inset-inline-start:-20px;bottom:28px;background:var(--surface);border-radius:16px;padding:12px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 18px 40px -22px rgba(23,40,45,.45)}
+.hero-media .chip img{width:44px;height:44px;border-radius:10px;object-fit:cover}
+.hero-media .chip b{display:block;font-size:.95rem}
+.hero-media .chip span{font-size:.82rem;color:var(--muted)}
 
-/* stats */
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:8px auto 0}
-.stat{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:20px;text-align:center}
-.stat b{display:block;font-family:"El Messiri";font-size:2rem;color:var(--wine)}
-.stat span{color:var(--muted);font-size:.95rem}
+/* hero entrance — once on load */
+@media (prefers-reduced-motion:no-preference){
+  [data-enter] > *{opacity:0;transform:translateY(16px);animation:enter .8s var(--ease-out) forwards}
+  [data-enter] > *:nth-child(2){animation-delay:.12s}
+  [data-enter] .hero-media{transform:scale(.97)}
+  @keyframes enter{to{opacity:1;transform:none}}
+}
 
-section{padding:64px 0}
-.head{text-align:center;margin-bottom:34px}
-.head h2{font-size:clamp(1.8rem,4vw,2.5rem);color:var(--wine)}
-.head p{color:var(--muted);margin-top:6px}
+section{padding-block:clamp(64px,9vw,112px)}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:36px;flex-wrap:wrap}
+.sec-head .lede{margin-top:8px}
 
-/* what she makes */
-.crafts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.craft{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:22px 18px;text-align:center}
-.craft .ic{width:58px;height:58px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;background:var(--rose);font-size:1.7rem}
-.craft:nth-child(even) .ic{background:var(--sage)}
-.craft h3{font-size:1.2rem}
-.craft p{color:var(--muted);font-size:.95rem}
+/* collections */
+.collections{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.col{display:flex;flex-direction:column;gap:14px}
+.col .ph{border-radius:var(--r);overflow:hidden;aspect-ratio:3/4;background:var(--peach-soft)}
+.col .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease-out)}
+.col h3{font-size:1.15rem}
+.col p{color:var(--muted);font-size:.95rem;line-height:1.6}
+@media(hover:hover) and (pointer:fine){.col:hover .ph img{transform:scale(1.03)}}
 
-/* gallery */
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.work{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .22s var(--ease-out),box-shadow .22s ease}
-.work:active{transform:scale(.98)}
-.work .ph img{transition:transform .5s var(--ease-out)}
-@media(hover:hover) and (pointer:fine){.work:hover .ph img{transform:scale(1.04)}}
-@media(hover:hover) and (pointer:fine){.work:hover{transform:translateY(-4px);box-shadow:0 18px 36px -22px rgba(122,46,58,.6)}}
-.work .ph{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--rose)}
-.work .ph img{width:100%;height:100%;object-fit:cover}
-.work .ph .play{position:absolute;inset:auto auto 12px 12px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center}
-.work .ph .play svg{width:16px;height:16px;fill:var(--yt);margin-left:3px}
-.work .t{padding:14px 16px 18px;font-weight:700}
-.work .t .en{display:block;font-weight:400;font-size:.85rem;margin-top:2px}
-.more{text-align:center;margin-top:26px}
+/* statement — type moment */
+.statement{background:var(--teal);color:#fff;text-align:center;padding-block:clamp(80px,12vw,140px)}
+.statement p.big{font-size:clamp(2.2rem,6vw,4.6rem);font-weight:700;line-height:1.2}
+.statement p.big em{font-style:normal;color:var(--peach)}
+.statement .script{display:block;font-size:clamp(2rem,4.4vw,3.2rem);color:rgba(255,255,255,.72);margin-top:12px}
+@media (prefers-reduced-motion:no-preference){
+  .statement .word{display:inline-block;opacity:.18;transition:opacity .5s ease}
+  .statement.lit .word{opacity:1}
+  .statement.lit .word:nth-child(2){transition-delay:.12s}
+  .statement.lit .word:nth-child(3){transition-delay:.24s}
+  .statement.lit .word:nth-child(4){transition-delay:.36s}
+}
 
-/* order band */
-.band{background:var(--wine);color:#fff;border-radius:32px;padding:44px 32px;display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:center;position:relative;overflow:hidden}
-.band::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 10px 10px,rgba(255,255,255,.09) 2px,transparent 2.5px) 0 0/22px 22px;pointer-events:none}
-.band h2{font-size:clamp(1.7rem,3.6vw,2.3rem)}
-.band p{opacity:.9;margin-top:8px}
-.band .en{color:rgba(255,255,255,.75)}
-.band .btns{justify-content:flex-end;position:relative;z-index:1}
-.band .btn.ghost{background:#fff;color:var(--wine);border:0}
-.band{background:linear-gradient(135deg,#1f4e5a,#2d6a76)}
+/* videos */
+.videos{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.vid{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .2s var(--ease-out),box-shadow .2s ease}
+.vid .player{position:relative;aspect-ratio:16/9;background:#111;overflow:hidden}
+.vid .player img,.vid .player iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.vid .play{position:absolute;inset:0;display:grid;place-items:center;width:100%}
+.vid .play span{width:68px;height:68px;border-radius:50%;background:rgba(255,255,255,.94);display:grid;place-items:center;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);transition:transform .18s var(--ease-out)}
+.vid .play svg{width:22px;height:22px;fill:var(--yt);margin-left:4px}
+.vid .play:active span{transform:scale(.94)}
+.vid .player img{transition:transform .5s var(--ease-out)}
+.vid h3{font-size:1.05rem;font-weight:600;padding:16px 20px 18px;line-height:1.55}
+@media(hover:hover) and (pointer:fine){
+  .vid:hover{transform:translateY(-2px);box-shadow:0 20px 40px -28px rgba(23,40,45,.55)}
+  .vid:hover .player img{transform:scale(1.03)}
+  .vid:hover .play span{transform:scale(1.06)}
+}
+@media (prefers-reduced-motion:no-preference){
+  .vid.new{animation:vin .45s var(--ease-out) both}
+  @keyframes vin{from{opacity:0;transform:translateY(12px)}}
+}
+.more-row{display:flex;justify-content:center;gap:12px;margin-top:36px;flex-wrap:wrap}
+.btn-more{background:var(--teal);color:#fff}
+@media(hover:hover) and (pointer:fine){.btn-more:hover{background:var(--teal-2)}}
+.count{color:var(--muted);font-size:.92rem;text-align:center;margin-top:12px}
+
+/* order steps */
+.order .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,6vw,80px);align-items:center}
+.order .ph{border-radius:28px;overflow:hidden;aspect-ratio:1/1}
+.order .ph img{width:100%;height:100%;object-fit:cover}
+.steps{list-style:none;margin:28px 0 32px;display:grid;gap:18px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:48px 1fr;gap:16px;align-items:start;counter-increment:s}
+.steps li::before{content:counter(s);width:48px;height:48px;border-radius:50%;background:var(--peach-soft);color:var(--teal);font-weight:700;font-size:1.15rem;display:grid;place-items:center}
+.steps b{display:block;font-size:1.08rem}
+.steps span{color:var(--muted);font-size:.97rem}
 
 /* contact */
-.contacts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.cc{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:22px 18px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;transition:transform .16s var(--ease-out),box-shadow .2s ease}
-@media(hover:hover) and (pointer:fine){.cc:hover{transform:translateY(-3px);box-shadow:0 14px 30px -20px rgba(31,78,90,.5)}}
-.cc:active{transform:scale(.98)}
-.cc .ci{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;color:#fff}
-.cc .ci svg{width:28px;height:28px}
-.cc b{font-size:1.08rem}
-.cc span{color:var(--muted);font-size:.92rem;direction:ltr;unicode-bidi:isolate}
-.ci.wa{background:var(--wa)} .ci.call{background:var(--wine)} .ci.fb{background:var(--fb)} .ci.yt{background:var(--yt)}
+.contact{background:var(--surface);border-top:1px solid var(--line)}
+.links{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
+@media (max-width:980px){.links{grid-template-columns:repeat(2,1fr)}}
+.link{display:flex;align-items:center;gap:14px;padding:16px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg);min-height:76px;transition:transform .2s var(--ease-out),border-color .2s ease}
+.link .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none}
+.link .ic svg{width:26px;height:26px}
+.link b{display:block;font-size:1rem}
+.link span{display:block;color:var(--muted);font-size:.9rem;direction:ltr;unicode-bidi:isolate;text-align:start}
+.link:active{transform:scale(.98)}
+@media(hover:hover) and (pointer:fine){.link:hover{transform:translateY(-2px);border-color:var(--peach)}}
+.ic.wa{background:#e3f5ea}.ic.call{background:var(--peach-soft)}.ic.fb{background:#e6efff}.ic.yt{background:#fde8e7}
 
-/* QR */
-.qr{background:var(--paper);border:1px solid var(--line);border-radius:32px;padding:40px 24px;display:grid;grid-template-columns:auto 1fr;gap:36px;align-items:center;max-width:820px;margin-inline:auto}
-.qr .code{background:#fff;padding:16px;border-radius:24px;border:1px solid var(--line)}
-.qr .code img{width:220px;height:220px;image-rendering:pixelated}
-.qr h2{color:var(--wine);font-size:clamp(1.6rem,3.4vw,2.1rem)}
-.qr p{color:var(--muted);margin:6px 0 16px}
-.qr .url{direction:ltr;display:inline-block;background:var(--rose);color:var(--wine);padding:6px 14px;border-radius:999px;font-weight:700;font-size:.92rem;word-break:break-all}
+footer{padding:28px 0 calc(28px + env(safe-area-inset-bottom));border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer .logo{font-size:1.6rem}
 
-footer{padding:30px 0 90px;text-align:center;color:var(--muted);font-size:.92rem}
+/* phone action bar */
+.mbar{display:none}
 
-/* floating whatsapp */
-.fab{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));inset-inline-start:18px;transition:transform .16s var(--ease-out);z-index:30;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 12px 28px -10px rgba(31,157,85,.8)}
-.fab svg{width:30px;height:30px;fill:#fff}
-.fab:active{transform:scale(.94)}
-.fab::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--wa);opacity:0;pointer-events:none}
-
-/* entrance */
-@media (prefers-reduced-motion:no-preference){
-  .rise{opacity:0;transform:translateY(18px);animation:rise .7s var(--ease-out) forwards}
-  .d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}.d4{animation-delay:.34s}
-  @keyframes rise{to{opacity:1;transform:none}}
-  /* portrait: soft scale-in, blob gently breathes */
-  .portrait.rise{transform:scale(.96)}
-  .portrait::before{animation:blob 9s ease-in-out infinite alternate}
-  @keyframes blob{to{border-radius:54% 46% 52% 48%/46% 54% 46% 54%;transform:rotate(6deg)}}
-  .badge{animation:bob 4s ease-in-out infinite alternate}
-  .b1{animation-delay:-2s}
-  @keyframes bob{to{transform:translateY(-6px)}}
-  /* scroll reveal (only when JS is on) */
-  .js .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s var(--ease-out),transform .6s var(--ease-out);transition-delay:calc(var(--i,0) * 60ms)}
-  .js .reveal.in{opacity:1;transform:none}
-  .js .reveal.in.work,.js .reveal.in.cc{transition-delay:0s;transition-duration:.22s,.22s}
-  /* whatsapp: 3 gentle pulses to catch the eye, then stops */
-  .fab::after{animation:ping 2.2s var(--ease-out) 1.2s 3}
-  @keyframes ping{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.6)}}
-  /* stitch divider draws in */
-  .js .stitch{transform:scaleX(0);transform-origin:right;transition:transform 1s var(--ease-out)}
-  .js .stitch.in{transform:none}
+@media (max-width:980px){
+  .collections{grid-template-columns:repeat(2,1fr)}
+  .nav ul{display:none}
 }
-@media (prefers-reduced-motion:reduce){
-  .js .reveal{opacity:0;transition:opacity .4s ease}
-  .js .reveal.in{opacity:1}
+@media (max-width:820px){
+  .hero{min-height:auto;padding-top:24px}
+  .hero .wrap,.order .wrap{grid-template-columns:1fr}
+  .hero-media{order:-1;max-width:420px;width:100%;margin-inline:auto}
+  .hero-media .frame{aspect-ratio:1/1}
+  .hero-media .chip{inset-inline-start:12px;bottom:12px}
+  .order .ph{aspect-ratio:16/10}
 }
-
-@media (max-width:900px){
-  .hero .wrap{grid-template-columns:1fr;gap:36px;text-align:center}
-  .hero p.lead{margin-inline:auto}
-  .btns{justify-content:center}
-  .portrait{order:-1;width:min(300px,80%)}
-  .crafts,.contacts{grid-template-columns:repeat(2,1fr)}
-  .gallery{grid-template-columns:repeat(2,1fr)}
-  .band{grid-template-columns:1fr;text-align:center;padding:36px 22px}
-  .band .btns{justify-content:center}
+@media (max-width:600px){
+  body{font-size:16px}
+  .nav .btn{display:none}
+  .hero .actions .btn{flex:1 1 100%}
+  .facts{gap:18px;justify-content:space-between}
+  .facts b{font-size:1.4rem}
+  .videos{grid-template-columns:repeat(2,1fr);gap:12px}
+  .vid h3{font-size:.86rem;padding:10px 12px 12px;line-height:1.5}
+  .vid .play span{width:46px;height:46px}
+  .vid .play svg{width:16px;height:16px}
+  .collections{gap:12px}
+  .col h3{font-size:1rem}
+  .col p{font-size:.86rem}
+  .links{grid-template-columns:1fr}
+  .more-row .btn,.sec-head .btn{flex:1 1 100%}
+  .mbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;inset-inline:0;bottom:0;z-index:50;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,252,247,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+  .mbar .btn{min-height:48px;padding:0 12px}
+  footer{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
 }
-@media (max-width:560px){
-  .hero{padding-top:34px}
-  .stats{gap:10px}.stat{padding:14px 8px}.stat b{font-size:1.5rem}.stat span{font-size:.82rem}
-  .gallery{grid-template-columns:1fr}
-  .qr{grid-template-columns:1fr;text-align:center;padding:30px 18px}
-  .qr .code{justify-self:center}
-  .top .cta span{display:none}
-  .btn{padding:12px 18px}
-  section{padding:48px 0}
-  .badge{font-size:.85rem;padding:8px 12px}
-  .b2{inset-inline-start:-6px}.b1{inset-inline-end:-4px}
-}
-@media print{.top,.fab{display:none}}
 </style>
 </head>
 <body>
+<!-- kind: product (handmade knit & crochet maker, custom orders on WhatsApp) · palette: brand logo teal/peach/gold · hero: photo split · moment: type statement -->
+<a class="skip" href="#main">تخطي إلى المحتوى</a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm5.8 14.03c-.24.68-1.42 1.3-1.95 1.35-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.14-.18-1.11-1.48-1.11-2.82 0-1.34.7-2 .95-2.27.25-.27.54-.34.72-.34l.52.01c.17 0 .39-.06.61.47.23.54.77 1.88.84 2.02.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.56.16.27.7 1.16 1.51 1.88 1.04.93 1.92 1.21 2.19 1.35.27.14.43.11.59-.07.16-.18.68-.79.86-1.06.18-.27.36-.23.61-.14.25.09 1.58.75 1.85.88.27.14.45.2.52.32.07.11.07.66-.17 1.34Z"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm5.8 14.03c-.24.68-1.42 1.3-1.950 1.35-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.920-4.66-4.1-.14-.18-1.11-1.48-1.11-2.82 0-1.34.7-2 .95-2.27.25-.27.54-.34.72-.34l.52.01c.17 0 .39-.06.61.47.23.54.77 1.88.84 2.02.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.56.16.27.7 1.16 1.51 1.88 1.04.93 1.92 1.21 2.19 1.35.27.14.43.11.59-.07.16-.18.68-.79.86-1.06.18-.27.36-.23.61-.14.25.09 1.58.75 1.85.88.27.14.45.2.52.32.07.11.07.66-.17 1.34Z"/></symbol>
   <symbol id="i-call" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8Z"/></symbol>
-  <symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8.1v3h2.5V21h2.9Z"/></symbol>
-  <symbol id="i-yt" viewBox="0 0 24 24"><path fill="currentColor" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12c0 1.6.1 3.2.4 4.8.2.9.9 1.6 1.8 1.8 1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.3-1.6.4-3.2.4-4.8 0-1.6-.1-3.2-.4-4.8ZM10 15V9l5.2 3L10 15Z"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#1877f2"/><path fill="#fff" d="M13.4 22.9v-8.1h2.4l.4-2.8h-2.8v-1.8c0-.8.2-1.4 1.4-1.4h1.5V6.3c-.3 0-1.1-.1-2.1-.1-2.1 0-3.5 1.3-3.5 3.6V12H8.3v2.8h2.4v8.1z"/></symbol>
+  <symbol id="i-yt" viewBox="0 0 24 24"><path fill="#e1251b" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.4-1.6.5-3.2.5-4.8s-.1-3.2-.5-4.8Z"/><path fill="#fff" d="M9.7 15.1V8.9l5.4 3.1-5.4 3.1Z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></symbol>
 </svg>
 
-<header class="top">
+<header class="nav" id="top">
   <div class="wrap">
-    <a class="brand" href="#"><img src="img/dodo.jpg" alt=""> Haidy Handmade</a>
-    <a class="cta" href="https://wa.me/201559503688?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%87%D8%A7%D9%8A%D8%AF%D9%8A%20%F0%9F%A7%B6" target="_blank" rel="noopener"><svg width="20" height="20"><use href="#i-wa"/></svg><span>واتساب</span></a>
+    <a class="logo" href="#top" aria-label="Haidy Handmade — الرئيسية">Haidy Handmade</a>
+    <nav aria-label="القائمة"><ul>
+      <li><a href="#collections">الشغل</a></li>
+      <li><a href="#videos">الفيديوهات</a></li>
+      <li><a href="#order">اطلبي قطعتك</a></li>
+      <li><a href="#contact">تواصلي معانا</a></li>
+    </ul></nav>
+    <a class="btn btn-primary" href="https://wa.me/201559503688?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%87%D8%A7%D9%8A%D8%AF%D9%8A" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>واتساب</a>
   </div>
 </header>
 
-<main>
-  <section class="hero">
+<main id="main">
+  <section class="hero" aria-labelledby="h1">
+    <div class="wrap" data-enter>
+      <div>
+        <div class="eyebrow">Handmade knit &amp; crochet</div>
+        <h1 id="h1"><span class="script">Haidy Handmade</span>جواكت وكوفيات وشنط تريكو وكروشيه، متشغلة باليد</h1>
+        <p class="lede">اختاري الموديل، وقوليلي المقاس واللون — وأنا أشغلهولك غرزة غرزة. ولو حابة تتعلمي، الشرح كله مجاني على يوتيوب.</p>
+        <div class="facts">
+          <div><b>390+</b><span>فيديو شرح</span></div>
+          <div><b>5.7K</b><span>مشتركة على يوتيوب</span></div>
+          <div><b>100%</b><span>شغل يدوي</span></div>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://wa.me/201559503688?text=%D8%B9%D8%A7%D9%8A%D8%B2%D8%A9%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%82%D8%B7%D8%B9%D8%A9" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>اطلبي قطعتك على واتساب</a>
+          <a class="btn btn-secondary" href="#videos">شوفي الفيديوهات</a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <div class="frame"><img src="img/dodo.jpg" alt="هايدي، صاحبة Haidy Handmade" width="720" height="720" fetchpriority="high"></div>
+        <div class="chip"><img src="img/x3Qd_QmKXvM.jpg" alt="" width="44" height="44"><div><b>جاكيت أطفال بورود مجسمة</b><span>من أحدث الشغل</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="collections" aria-labelledby="h-col">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2 id="h-col">بنشتغل إيه؟</h2>
+          <p class="lede">كل الموديلات بتتعمل بالمقاس واللون اللي تختاريه — حريمي وأطفال.</p>
+        </div>
+      </div>
+      <div class="collections">
+        <div class="col"><div class="ph"><img loading="lazy" src="img/r7mp7mInQ4k.jpg" alt="كارديجان تريكو بناتي" width="480" height="360"></div><h3>جواكت وكارديجان</h3><p>حريمي وأطفال، بكابيشون وبورود مجسمة.</p></div>
+        <div class="col"><div class="ph"><img loading="lazy" src="img/6B65drgopIg.jpg" alt="كوفية تريكو بغرزة أوراق الشجر" width="1280" height="720" style="object-position:82% 50%"></div><h3>كوفيات وسكارفات</h3><p>ضفيرة ثلاثية، فراولة مجسمة، أوراق الشجر.</p></div>
+        <div class="col"><div class="ph"><img loading="lazy" src="img/1iRiozA0sD4.jpg" alt="هيدباند تريكو بالضفيرة" width="1280" height="720"></div><h3>طواقي وهيدباند</h3><p>بريوش وضفيرة، دافية وخفيفة.</p></div>
+        <div class="col"><div class="ph"><img loading="lazy" src="img/MK6JLcG9NbU.jpg" alt="شنطة كروشيه دوار الشمس" width="480" height="360"></div><h3>شنط ومفارش كروشيه</h3><p>مربعات جراني، دوار الشمس، كوسترز.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="statement" aria-label="كل قطعة مصنوعة بحب">
+    <div class="wrap">
+      <p class="big"><span class="word">كل</span> <span class="word">قطعة</span> <span class="word">مصنوعة</span> <span class="word"><em>بحب</em></span></p>
+      <span class="script">Every piece made with love</span>
+    </div>
+  </section>
+
+  <section id="videos" aria-labelledby="h-vid">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2 id="h-vid">اتعلمي معايا خطوة بخطوة</h2>
+          <p class="lede">شرح بالتفصيل للمبتدئين: نوع الخيط، مقاس الإبرة، وعدد الغرز لكل مقاس.</p>
+        </div>
+        <a class="btn btn-secondary" href="https://www.youtube.com/@DodoForTreko?sub_confirmation=1" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-yt"/></svg>اشتركي في القناة</a>
+      </div>
+      <div class="videos" id="videoGrid"></div>
+      <div class="more-row"><button class="btn btn-more" id="moreBtn" type="button">عرض المزيد</button></div>
+      <p class="count" id="vidCount" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="order" id="order" aria-labelledby="h-ord">
+    <div class="wrap">
+      <div class="ph"><img loading="lazy" src="img/x3Qd_QmKXvM.jpg" alt="جاكيت أطفال تريكو بكابيشون وورود" width="1280" height="720"></div>
+      <div>
+        <h2 id="h-ord">اطلبي قطعتك في 3 خطوات</h2>
+        <ol class="steps">
+          <li><div><b>ابعتي صورة الموديل</b><span>من الصفحة أو من أي فيديو عجبك، على واتساب.</span></div></li>
+          <li><div><b>اختاري المقاس واللون</b><span>نتفق على نوع الخيط والسعر ومعاد التسليم.</span></div></li>
+          <li><div><b>استلمي قطعتك</b><span>متشغلة باليد، مخصوص ليكي.</span></div></li>
+        </ol>
+        <a class="btn btn-primary" href="https://wa.me/201559503688?text=%D8%B9%D8%A7%D9%8A%D8%B2%D8%A9%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%82%D8%B7%D8%B9%D8%A9" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>ابدئي الطلب على واتساب</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="h-con">
     <div class="wrap">
       <div>
-        <span class="kicker rise">🧶 كل قطعة مصنوعة بحب — Every piece made with love</span>
-        <h1 class="rise d1"><span class="script" style="font-size:1.25em">Haidy Handmade</span><span class="tag">HANDMADE KNIT &amp; CROCHET</span></h1>
-        <p class="lead rise d2">جواكت وكارديجان حريمي وأطفال، كوفيات وإيس كاب، شنط ومفارش — كل قطعة متشغلة بإيدي غرزة غرزة.<br><span class="en">Knitting &amp; crochet pieces made by hand, stitch by stitch.</span></p>
-        <div class="btns rise d3">
-          <a class="btn wa" href="https://wa.me/201559503688?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%87%D8%A7%D9%8A%D8%AF%D9%8A%20%F0%9F%A7%B6" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>اطلبي على واتساب</a>
-          <a class="btn call" href="tel:+201559503688"><svg><use href="#i-call"/></svg>اتصلي بينا</a>
-        </div>
-      </div>
-      <div class="portrait rise d2">
-        <img src="img/dodo.jpg" alt="Haidy Handmade" width="720" height="720">
-        <div class="badge b2">🧶 تريكو <span class="en">Knitting</span></div>
-        <div class="badge b1"><b>+390</b> فيديو تعليمي</div>
-      </div>
-    </div>
-    <div class="wrap">
-      <div class="stats rise d4">
-        <div class="stat"><b>5.7K+</b><span>مشتركة على يوتيوب</span></div>
-        <div class="stat"><b>394</b><span>فيديو شرح</span></div>
-        <div class="stat"><b>100%</b><span>شغل يدوي</span></div>
-      </div>
-    </div>
-  </section>
-
-  <div class="stitch"></div>
-
-  <section id="crafts">
-    <div class="wrap">
-      <div class="head"><h2>بنعمل إيه؟</h2><p>What I make — كل المقاسات وكل الألوان حسب طلبك</p></div>
-      <div class="crafts">
-        <div class="craft"><div class="ic">🧥</div><h3>جواكت وكارديجان</h3><p>حريمي وأطفال، بكابيشون وبدون</p></div>
-        <div class="craft"><div class="ic">🧣</div><h3>كوفيات وسكارفات</h3><p>غرز مجسمة: ضفيرة، فراولة، ورق الشجر</p></div>
-        <div class="craft"><div class="ic">🧢</div><h3>إيس كاب وطواقي</h3><p>بريوش وضفيرة ثلاثية</p></div>
-        <div class="craft"><div class="ic">👜</div><h3>شنط ومفارش كروشيه</h3><p>مربعات جراني، دوار الشمس، كوسترز</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="works" style="padding-top:0">
-    <div class="wrap">
-      <div class="head"><h2>من شغلي</h2><p>My work — دوسي على أي قطعة وشوفي طريقة عملها خطوة بخطوة</p></div>
-      <div class="gallery">
-        <a class="work" href="https://www.youtube.com/watch?v=x3Qd_QmKXvM" target="_blank" rel="noopener"><div class="ph"><img loading="lazy" src="img/x3Qd_QmKXvM.jpg" alt=""><span class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span></div><div class="t">جاكيت أطفال بكابيشون وورود مجسمة<span class="en">Kids' hooded jacket with 3D roses</span></div></a>
-        <a class="work" href="https://www.youtube.com/watch?v=6B65drgopIg" target="_blank" rel="noopener"><div class="ph"><img loading="lazy" src="img/6B65drgopIg.jpg" alt=""><span class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span></div><div class="t">سكارف غرزة أوراق الشجر<span class="en">3D leaf stitch scarf</span></div></a>
-        <a class="work" href="https://www.youtube.com/watch?v=1iRiozA0sD4" target="_blank" rel="noopener"><div class="ph"><img loading="lazy" src="img/1iRiozA0sD4.jpg" alt=""><span class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span></div><div class="t">هيدباند بالضفيرة الثلاثية<span class="en">Triple-cable knitted headband</span></div></a>
-        <a class="work" href="https://www.youtube.com/watch?v=Mvsp5-Om97w" target="_blank" rel="noopener"><div class="ph"><img loading="lazy" src="img/Mvsp5-Om97w.jpg" alt=""><span class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span></div><div class="t">آيس كاب كروشيه بغرزة الباسكت<span class="en">Basket-stitch crochet ice cap</span></div></a>
-        <a class="work" href="https://www.youtube.com/watch?v=9kKCUdW4AYE" target="_blank" rel="noopener"><div class="ph"><img loading="lazy" src="img/9kKCUdW4AYE.jpg" alt=""><span class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span></div><div class="t">كارديجان حريمي بالورد<span class="en">Women's floral cardigan</span></div></a>
-        <a class="work" href="https://www.youtube.com/watch?v=MK6JLcG9NbU" target="_blank" rel="noopener"><div class="ph"><img loading="lazy" src="img/MK6JLcG9NbU.jpg" alt=""><span class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span></div><div class="t">شنطة كروشيه دوار الشمس<span class="en">Sunflower crochet bag</span></div></a>
-        <a class="work" href="https://www.youtube.com/watch?v=r7mp7mInQ4k" target="_blank" rel="noopener"><div class="ph"><img loading="lazy" src="img/r7mp7mInQ4k.jpg" alt=""><span class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span></div><div class="t">كارديجان بناتي روز<span class="en">Girls' rose cardigan</span></div></a>
-        <a class="work" href="https://www.youtube.com/watch?v=aag2AjGi1BM" target="_blank" rel="noopener"><div class="ph"><img loading="lazy" src="img/aag2AjGi1BM.jpg" alt=""><span class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span></div><div class="t">فستان كروشيه أطفال<span class="en">Kids' crochet dress</span></div></a>
-        <a class="work" href="https://www.youtube.com/watch?v=bT6JsSKaAZw" target="_blank" rel="noopener"><div class="ph"><img loading="lazy" src="img/bT6JsSKaAZw.jpg" alt=""><span class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span></div><div class="t">كوفية بغرزة الفراولة المجسمة<span class="en">Strawberry stitch scarf</span></div></a>
-      </div>
-      <div class="more"><a class="btn ghost" href="https://www.youtube.com/@DodoForTreko" target="_blank" rel="noopener"><svg style="color:var(--yt)"><use href="#i-yt"/></svg>شوفي كل الفيديوهات على يوتيوب</a></div>
-    </div>
-  </section>
-
-  <section style="padding-top:0">
-    <div class="wrap">
-      <div class="band">
-        <div>
-          <h2>عايزة قطعة مخصوص ليكي؟</h2>
-          <p>بنعمل أي موديل بالمقاس واللون اللي تختاريه — ابعتيلنا الصورة على واتساب.<br><span class="en">Custom orders in any size &amp; color — just send a photo.</span></p>
-        </div>
-        <div class="btns">
-          <a class="btn ghost" href="https://wa.me/201559503688?text=%D8%B9%D8%A7%D9%8A%D8%B2%D8%A9%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%82%D8%B7%D8%B9%D8%A9%20%F0%9F%A7%B6" target="_blank" rel="noopener"><svg style="color:var(--wa)"><use href="#i-wa"/></svg>اطلبي دلوقتي</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact" style="padding-top:0">
-    <div class="wrap">
-      <div class="head"><h2>تواصلي معانا</h2><p>Contact &amp; follow</p></div>
-      <div class="contacts">
-        <a class="cc" href="https://wa.me/201559503688" target="_blank" rel="noopener"><div class="ci wa"><svg><use href="#i-wa"/></svg></div><b>واتساب</b><span>01559503688</span></a>
-        <a class="cc" href="tel:+201559503688"><div class="ci call"><svg><use href="#i-call"/></svg></div><b>تليفون</b><span>01559503688</span></a>
-        <a class="cc" href="https://www.facebook.com/profile.php?id=61563909698557" target="_blank" rel="noopener"><div class="ci fb"><svg><use href="#i-fb"/></svg></div><b>فيسبوك</b><span>Haidy Handmade</span></a>
-        <a class="cc" href="https://www.youtube.com/@DodoForTreko" target="_blank" rel="noopener"><div class="ci yt"><svg><use href="#i-yt"/></svg></div><b>يوتيوب</b><span>@DodoForTreko</span></a>
-      </div>
-    </div>
-  </section>
-
-  <section id="qr" style="padding-top:0">
-    <div class="wrap">
-      <div class="qr">
-        <div class="code"><img src="qr.png" alt="QR code for this website" width="220" height="220"></div>
-        <div>
-          <h2>شاركي الصفحة مع صاحباتك</h2>
-          <p>امسحي الكود بكاميرا الموبايل وافتحي الموقع في أي وقت.<br><span class="en">Scan to open this page anytime.</span></p>
-          <span class="url">minaadlytz.github.io/haidy-handmade</span>
+        <h2 id="h-con">تواصلي معانا</h2>
+        <p class="lede">للطلبات والاستفسارات، أو تابعي الشغل الجديد أول بأول.</p>
+        <div class="links">
+          <a class="link" href="https://wa.me/201559503688" target="_blank" rel="noopener"><span class="ic wa" style="color:var(--wa)"><svg aria-hidden="true"><use href="#i-wa"/></svg></span><div><b>واتساب</b><span>01559503688</span></div></a>
+          <a class="link" href="tel:+201559503688"><span class="ic call" style="color:var(--teal)"><svg aria-hidden="true"><use href="#i-call"/></svg></span><div><b>اتصلي بينا</b><span>01559503688</span></div></a>
+          <a class="link" href="https://www.facebook.com/profile.php?id=61563909698557" target="_blank" rel="noopener"><span class="ic fb"><svg aria-hidden="true"><use href="#i-fb"/></svg></span><div><b>فيسبوك</b><span>Haidy Handmade</span></div></a>
+          <a class="link" href="https://www.youtube.com/@DodoForTreko" target="_blank" rel="noopener"><span class="ic yt"><svg aria-hidden="true"><use href="#i-yt"/></svg></span><div><b>يوتيوب</b><span>@DodoForTreko</span></div></a>
         </div>
       </div>
     </div>
   </section>
 </main>
 
-<footer>© 2026 Haidy Handmade · Handmade Knit &amp; Crochet · كل قطعة مصنوعة بحب 🧶</footer>
+<footer>
+  <div class="wrap">
+    <span class="logo">Haidy Handmade</span>
+    <span>© 2026 · تريكو وكروشيه يدوي · كل قطعة مصنوعة بحب</span>
+  </div>
+</footer>
 
-<a class="fab" href="https://wa.me/201559503688" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
+<div class="mbar">
+  <a class="btn btn-primary" href="https://wa.me/201559503688" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>واتساب</a>
+  <a class="btn btn-secondary" href="tel:+201559503688" style="background:var(--surface)"><svg aria-hidden="true"><use href="#i-call"/></svg>اتصال</a>
+</div>
+
 <script>
 (function(){
-  var d=document.documentElement; d.classList.add('js');
-  var groups=['.crafts .craft','.gallery .work','.contacts .cc','.stats .stat'];
-  groups.forEach(function(sel){document.querySelectorAll(sel).forEach(function(el,i){el.classList.add('reveal');el.style.setProperty('--i',i%3)})});
-  ['.head','.band','.qr','.more'].forEach(function(sel){document.querySelectorAll(sel).forEach(function(el){el.classList.add('reveal')})});
-  var items=document.querySelectorAll('.reveal,.stitch');
-  if(!('IntersectionObserver' in window)){items.forEach(function(el){el.classList.add('in')});return}
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.12});
-  items.forEach(function(el){io.observe(el)});
+  var V=[
+    ['hSWbVO-pwhw','كوفية بجيوب بغرزة الرز والضفيرة الثلاثية'],
+    ['r7mp7mInQ4k','كارديجان بناتي روز بسبع زراير'],
+    ['x3Qd_QmKXvM','جاكيت أطفال بكابيشون وورود مجسمة'],
+    ['6B65drgopIg','سكارف غرزة أوراق الشجر المجسمة'],
+    ['9kKCUdW4AYE','كارديجان حريمي بالورد — الجزء الأول'],
+    ['RqzOfDr0XP0','كارديجان حريمي بالورد — الجزء الثاني'],
+    ['Mvsp5-Om97w','آيس كاب كروشيه بغرزة الباسكت'],
+    ['1iRiozA0sD4','هيدباند بالضفيرة الثلاثية المجسمة'],
+    ['zq9IkfiUJoY','كوفية رجالي بغرزة سهلة وشيك'],
+    ['-VhwHMNfoS8','كوفية بغرزة الفراولة والجارتر'],
+    ['taVW9MMCiNY','آيس كاب بالضفيرة الثلاثية والبريوش'],
+    ['vw0DoqV71uk','كوفية بالضفيرة المجسمة والبليسيه'],
+    ['MK6JLcG9NbU','شنطة كروشيه دوار الشمس'],
+    ['aag2AjGi1BM','فستان كروشيه أطفال لكل المقاسات'],
+    ['bT6JsSKaAZw','كوفية الفراولة المجسمة للمبتدئين'],
+    ['fK4so7Ep1us','شنطة مربع جراني دوار الشمس'],
+    ['JqGNupacZR0','شنطة مربعات جراني سهلة'],
+    ['5cqPCmG-iMM','كوستر كروشيه سهل وبسيط'],
+    ['YHxmEdU17hg','كنار للمفرش بسطرين بس'],
+    ['npw6fZ4dTLU','أسهل طريقة لعراوي الجواكت'],
+    ['aM6KBBQfy3Q','طاقية تريكو بالضفيرة الثلاثية'],
+    ['4fs5seqsSRg','صدر فستان وبلوزة أطفال بالجراني']
+  ];
+  var grid=document.getElementById('videoGrid'),btn=document.getElementById('moreBtn'),cnt=document.getElementById('vidCount');
+  var FIRST=4,STEP=4,shown=0;
+  function card(v){
+    var a=document.createElement('article');a.className='vid';
+    a.innerHTML='<div class="player"><img loading="lazy" alt="" width="480" height="360" src="https://i.ytimg.com/vi/'+v[0]+'/hqdefault.jpg"><button class="play" type="button" aria-label="تشغيل: '+v[1]+'"><span><svg aria-hidden="true"><use href="#i-play"/></svg></span></button></div><h3>'+v[1]+'</h3>';
+    a.querySelector('.play').addEventListener('click',function(){
+      var f=document.createElement('iframe');
+      f.src='https://www.youtube-nocookie.com/embed/'+v[0]+'?autoplay=1&rel=0&playsinline=1';
+      f.title=v[1];f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;
+      var p=a.querySelector('.player');p.innerHTML='';p.appendChild(f);
+    });
+    return a;
+  }
+  function show(n,animate){
+    var start=shown,end=Math.min(shown+n,V.length);
+    for(var i=start;i<end;i++){var c=card(V[i]);if(animate)c.classList.add('new');grid.appendChild(c)}
+    shown=end;
+    cnt.textContent='معروض '+shown+' من '+V.length+' فيديو';
+    if(shown>=V.length){btn.textContent='كل الفيديوهات على يوتيوب';}
+    return grid.children[start];
+  }
+  show(FIRST,false);
+  btn.addEventListener('click',function(){
+    if(shown<V.length){var f=show(STEP,true); if(f) f.querySelector('.play').focus({preventScroll:true});}
+    else window.open('https://www.youtube.com/@DodoForTreko/videos','_blank','noopener');
+  });
+
+  var nav=document.querySelector('.nav');
+  addEventListener('scroll',function(){nav.classList.toggle('scrolled',scrollY>8)},{passive:true});
+
+  // the one dealt moment: statement words light up when it enters
+  var st=document.querySelector('.statement');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){st.classList.add('lit');io.disconnect()}},{threshold:.5});
+    io.observe(st);
+  } else st.classList.add('lit');
 })();
 </script>
 </body>
